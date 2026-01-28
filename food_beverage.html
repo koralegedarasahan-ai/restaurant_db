@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food & Beverage - Restaurant Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/food_beverage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-cloud-meatball"></i> Global Data 365
+            </div>
+
+            <nav class="side-nav">
+                <a href="index.html" class="nav-item home-btn"><i class="fa-solid fa-house"></i> Home Page</a>
+                <a href="sales.html" class="nav-item"><i class="fa-solid fa-chart-simple"></i> Sales Overview</a>
+                <a href="performance.html" class="nav-item"><i class="fa-solid fa-chart-column"></i> Performance</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-users"></i> Customers</a>
+                <a href="food_beverage.html" class="nav-item active"><i class="fa-solid fa-burger"></i> Food & Beverage</a>
+            </nav>
+
+            <div class="filter-panel">
+                <div class="filter-header"><i class="fa-solid fa-filter"></i> Filter Menu</div>
+                <label>Select Year</label>
+                <select id="yearFilter">
+                    <option>2025</option>
+                    <option>2024</option>
+                </select>
+                <label>Select Month</label>
+                <select id="monthFilter">
+                    <option>All</option>
+                    <option>January</option>
+                    <option>February</option>
+                    <option>March</option>
+                    <option>April</option>
+                    <option>May</option>
+                    <option>June</option>
+                    <option>July</option>
+                    <option>August</option>
+                    <option>September</option>
+                    <option>October</option>
+                    <option>November</option>
+                    <option>December</option>
+                </select>
+                <label>Select Restaurant</label>
+                <select id="restFilter">
+                    <option>All</option>
+                    <option>The Kandy cafe</option>
+                    <option>The Colombo kitchen</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Food & Beverage Sales</h2>
+                <div class="developer-profile">
+                    <div class="developer-info">
+                        <span>Sahan Koralegedara</span>
+                        <small>Developer</small>
+                    </div>
+                    <img src="image/1.jpg" alt="Dev">
+                </div>
+            </header>
+
+            <div class="glow-separator"></div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <div class="kpi-data"><small>Food Sales</small> <h3>3,833,007</h3></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div class="kpi-data"><small>Avg Food Sales</small> <h3>16.29</h3></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-wine-glass"></i></div>
+                    <div class="kpi-data"><small>Beverage Sales</small> <h3>408,500</h3></div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-glass-water"></i></div>
+                    <div class="kpi-data"><small>Avg Beverage Sales</small> <h3>7.64</h3></div>
+                </div>
+            </div>
+
+            <div class="glow-separator"></div>
+
+            <!-- Upper Charts Section -->
+            <div class="upper-charts-grid">
+                <div class="chart-card">
+                    <h3>Sales by Food Type</h3>
+                    <div class="chart-container">
+                        <canvas id="foodTypeChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Top Ordered</h3>
+                    <div class="chart-container">
+                        <canvas id="topOrderedChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lower Tables Section -->
+            <div class="tables-grid">
+                <div class="chart-card">
+                    <h3>Food Sales Ranking</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Rank</th><th>Food Name</th><th>Sales</th><th>Orders</th><th>Rating</th></tr>
+                            </thead>
+                            <tbody id="foodTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Beverage Sales Ranking</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Rank</th><th>Beverage Name</th><th>Sales</th><th>Orders</th><th>Rating</th></tr>
+                            </thead>
+                            <tbody id="beverageTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/food_beverage.js"></script>
+</body>
+</html>

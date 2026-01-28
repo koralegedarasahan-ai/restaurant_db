@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Performance - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/performance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-cloud-meatball"></i> Global Data 365
+            </div>
+
+            <nav class="side-nav">
+                <a href="index.html" class="nav-item home-btn"><i class="fa-solid fa-house"></i> Home Page</a>
+                <a href="sales.html" class="nav-item"><i class="fa-solid fa-chart-simple"></i> Sales Overview</a>
+                <a href="performance.html" class="nav-item active"><i class="fa-solid fa-chart-column"></i> Performance</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-users"></i> Customers</a>
+                <a href="food_beverage.html" class="nav-item"><i class="fa-solid fa-burger"></i> Food & Beverage</a>
+            </nav>
+
+            <div class="filter-panel">
+                <div class="filter-header"><i class="fa-solid fa-filter"></i> Filter Menu</div>
+                
+                <label>Select Year</label>
+                <select id="yearFilter">
+                    <option>2025</option>
+                    <option>2024</option>
+                </select>
+
+                <label>Select Month</label>
+                <select id="monthFilter">
+                    <option>All</option>
+                    <option>January</option>
+                    <option>February</option>
+                    <option>March</option>
+                    <option>April</option>
+                    <option>May</option>
+                    <option>June</option>
+                    <option>July</option>
+                    <option>August</option>
+                    <option>September</option>
+                    <option>October</option>
+                    <option>November</option>
+                    <option>December</option>
+                </select>
+
+                <label>Select Restaurant</label>
+                <select id="restFilter">
+                    <option>All</option>
+                    <option>The Kandy cafe</option>
+                    <option>The Colombo kitchen</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Restaurant Performance</h2>
+                <div class="developer-profile">
+                    <div class="developer-info">
+                        <span>Sahan Koralegedara</span>
+                        <small>Developer</small>
+                    </div>
+                    <img src="image/1.jpg" alt="Dev">
+                </div>
+            </header>
+
+            <div class="glow-separator"></div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="kpi-data">
+                        <small>Sales Amount</small>
+                        <h3>4,241,507</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="kpi-data">
+                        <small>No of Customers</small>
+                        <h3>44,748</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="kpi-data">
+                        <small>Avg Sales by Customer</small>
+                        <h3>94.79</h3>
+                    </div>
+                </div>
+
+                 <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-chart-bar"></i></div>
+                    <div class="kpi-data">
+                        <small>Avg Sales by Table</small>
+                        <h3>15,424</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glow-separator"></div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid-perf">
+                <!-- Large Table Column -->
+                <div class="chart-card table-section">
+                    <h3>Sales by Restaurants</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Restaurant Name</th>
+                                    <th>Sales</th>
+                                    <th>Customers</th>
+                                    <th>Avg Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody id="restaurantTableBody">
+                                <!-- JS Populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Side Charts (Top Row) -->
+                <div class="right-charts">
+                    <div class="chart-small">
+                        <h3>Weekly Sales Trend</h3>
+                        <div class="chart-box">
+                            <canvas id="weeklySales"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-small">
+                        <h3>Sales by Service Type</h3>
+                        <div class="chart-box">
+                            <canvas id="serviceType"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Charts Grid (New Row) -->
+            <div class="bottom-charts-grid">
+                 <div class="chart-small diff-bg">
+                    <h3>Hourly Sales Trend</h3>
+                    <div class="chart-box">
+                        <canvas id="hourlySales"></canvas>
+                    </div>
+                </div>
+                 <div class="chart-small">
+                    <h3>Sales by Menu</h3>
+                    <div class="chart-box">
+                        <canvas id="salesMenu"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/performance.js"></script>
+</body>
+</html>

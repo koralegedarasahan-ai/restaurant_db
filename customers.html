@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Analysis - Restaurant Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/customers.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand"><i class="fa-solid fa-cloud-meatball"></i> Global Data 365</div>
+            <nav class="side-nav">
+                <a href="index.html" class="nav-item home-btn"><i class="fa-solid fa-house"></i> Home Page</a>
+                <a href="sales.html" class="nav-item"><i class="fa-solid fa-chart-simple"></i> Sales Overview</a>
+                <a href="performance.html" class="nav-item"><i class="fa-solid fa-chart-column"></i> Performance</a>
+                <a href="customers.html" class="nav-item active"><i class="fa-solid fa-users"></i> Customers</a>
+                <a href="food_beverage.html" class="nav-item"><i class="fa-solid fa-burger"></i> Food & Beverage</a>
+            </nav>
+            <div class="filter-panel">
+                 <div class="filter-header"><i class="fa-solid fa-filter"></i> Filter Menu</div>
+                <label>Select Year</label>
+                <select id="yearFilter">
+                    <option>2025</option>
+                    <option>2024</option>
+                </select>
+                <label>Select Month</label>
+                <select id="monthFilter">
+                    <option>All</option>
+                    <option>January</option>
+                    <option>February</option>
+                    <option>March</option>
+                    <option>April</option>
+                    <option>May</option>
+                    <option>June</option>
+                    <option>July</option>
+                    <option>August</option>
+                    <option>September</option>
+                    <option>October</option>
+                    <option>November</option>
+                    <option>December</option>
+                </select>
+                <label>Select Restaurant</label>
+                <select id="restFilter">
+                    <option>All</option>
+                    <option>The Kandy cafe</option>
+                    <option>The Colombo kitchen</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Customer Analysis</h2>
+                <div class="developer-profile">
+                    <div class="developer-info">
+                        <span>Sahan Koralegedara</span>
+                        <small>Developer</small>
+                    </div>
+                    <img src="image/1.jpg" alt="Dev">
+                </div>
+            </header>
+
+            <div class="glow-separator"></div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-users"></i></div><div class="kpi-data"><small>No of Customers</small> <h3>44,748</h3></div></div>
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-user-plus"></i></div><div class="kpi-data"><small>New Customers</small> <h3>20,961</h3></div></div>
+
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-location-dot"></i></div><div class="kpi-data"><small>Local Customers</small> <h3>28,821</h3></div></div>
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-plane"></i></div><div class="kpi-data"><small>Foreign Customers</small> <h3>15,927</h3></div></div>
+            </div>
+
+            <div class="glow-separator"></div>
+
+            <div class="charts-grid-cust">
+                <div class="chart-card wide">
+                    <h3>Monthly Customers Trend</h3>
+                    <div class="chart-container"><canvas id="custTrend"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Customers by Gender</h3>
+                    <div class="chart-container"><canvas id="custGender"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Customers by Type</h3>
+                    <div class="chart-container"><canvas id="custType"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Customers by Country</h3>
+                    <div class="chart-container"><canvas id="custCountry"></canvas></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Customers by Age Group</h3>
+                    <div class="chart-container"><canvas id="custAge"></canvas></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/common.js"></script>
+    <script src="js/customers.js"></script>
+</body>
+</html>

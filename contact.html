@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QC Quality Control Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/contact.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="fade-in">
+    <!-- ===== Navbar ===== -->
+    <nav class="glass-nav">
+        <div class="logo">
+            <i class="fa-solid fa-cloud-meatball"></i> Global Data 360
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+        </div>
+    </nav>
+
+    <!-- ===== Hero Section ===== -->
+    <section class="hero-contact">
+      <div class="hero-left-contact">
+        <h1 id="dev-title">Meet the Developer</h1>
+        <div class="glow-line-contact"></div>
+
+        <p class="dev-description">
+          Hey there! <br />
+My name is <strong>Sahan</strong>, and I’m the creator of <strong>Global Data 360</strong> — a comprehensive data dashboard designed to deliver a complete, real-time view of business performance. This restaurant performance data analysis dashboard brings together sales, customer trends, operational efficiency, and financial insights into one unified platform. It transforms raw restaurant data into clear, interactive visualizations that support faster and smarter decision-making. Global Data 360 helps restaurant owners and managers identify patterns, monitor key performance indicators, and optimize daily operations.
+        </p>
+
+        <!-- Contact Info -->
+        <div class="contact-details">
+          <div class="contact-item">
+            <i class="fas fa-globe"></i>
+            <p>
+              <strong>Portfolio:</strong>
+              <a
+                href="https://koralegedarasahan-ai.github.io/Portfolio/"
+                target="_blank"
+                class="portfolio-link"
+              >
+                Sahan_Portfolio
+              </a>
+            </p>
+          </div>
+
+          <div class="contact-details-row">
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <p>
+                <strong>Email:</strong>
+
+                sahankoralegedara.vck@gmail.com
+              </p>
+            </div>
+
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <p>
+                <strong>Phone:</strong>
+                +94 768520412/ +94 759072712
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="hero-image-container">
+        <div class="glow-circle"></div>
+        <img src="image/1.jpg" class="hero-image" alt="Developer Image" />
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="glass-footer">
+        <p>&copy; 2026 Global Data 360. All content is protected.</p>
+    </footer>
+
+    <!-- ===== Page Transition Script ===== -->
+    <script>
+      document.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (href && !href.startsWith("#") && !link.target) {
+            e.preventDefault();
+            document.body.classList.remove("fade-in");
+            document.body.classList.add("fade-out");
+            setTimeout(() => {
+              window.location.href = href;
+            }, 400);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
